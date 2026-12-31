@@ -1,0 +1,91 @@
+/* 開始画面 */
+
+#start {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  padding: var(--gap) clamp(24px, 7vw, 128px);
+  background: linear-gradient(90deg, rgb(4 8 13 / 0.97) 36%, rgb(4 8 13 / 0.6) 48%, transparent 66%);
+  transition: opacity 0.35s ease, visibility 0.35s;
+}
+
+#start > * {
+  max-width: 30em;
+}
+
+#start h1 {
+  max-width: none;
+  font-size: clamp(30px, 3.7vw, 54px);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.01em;
+}
+
+.start-lead {
+  font-size: 17px;
+  line-height: 1.75;
+}
+
+/* 言葉の途中で改行しない */
+:is(.start-lead, .start-note) span {
+  display: inline-block;
+}
+
+.start-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.button {
+  min-height: 48px;
+  padding: 0 24px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--surface-raised);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.button:hover {
+  border-color: var(--hand);
+}
+
+.button-primary {
+  border-color: var(--hand);
+  background: var(--hand);
+  color: var(--hand-ink);
+  font-weight: 600;
+}
+
+.button-primary:hover {
+  background: #ffb27f;
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: progress;
+}
+
+#start-status {
+  min-height: 3.2em;
+}
+
+#start-status.is-problem {
+  color: var(--problem);
+}
+
+.start-note {
+  color: var(--text-muted);
+}
+
+body[data-screen="running"] #start {
+  opacity: 0;
+  visibility: hidden;
+  /* 消えていく間も、下の画面をすぐ操作できるようにする */
+  pointer-events: none;
+}

@@ -1,0 +1,79 @@
+/* 小さい画面と、動きを減らす設定への対応。ほかの指定を上書きするため、最後に読み込む */
+
+@media (max-width: 760px) {
+  :root {
+    --gap: 12px;
+  }
+
+  #start {
+    justify-content: flex-end;
+    padding-bottom: 40px;
+    background: linear-gradient(0deg, rgb(4 8 13 / 0.96) 45%, transparent 75%);
+  }
+
+  /* 右上の切り替えボタンの下に置く */
+  #guide {
+    top: calc(var(--gap) + 52px);
+    max-width: calc(100vw - var(--gap) * 2);
+  }
+
+  #guide:not([open]) {
+    width: auto;
+  }
+
+  #debug {
+    width: 220px;
+  }
+
+  #toast {
+    top: calc(var(--gap) + 52px);
+    bottom: auto;
+    width: max-content;
+  }
+}
+
+/* ノート PC などの低い画面では、ガイドの行を詰めてパネルとの重なりを減らす */
+@media (max-height: 800px) {
+  #guide-list li {
+    padding-block: 2px;
+  }
+
+  .guide-icon svg {
+    height: 28px;
+  }
+}
+
+/* さらに低い画面では、カメラ映像と数値を横に並べて高さを抑える */
+@media (max-height: 620px) {
+  #guide-list span {
+    display: none;
+  }
+
+  body[data-input="camera"] #debug {
+    width: 372px;
+  }
+
+  body[data-input="camera"] #debug-body {
+    grid-template-columns: 172px 1fr;
+    align-content: start;
+  }
+
+  #debug-video {
+    grid-row: 1 / span 4;
+  }
+
+  #debug-gesture {
+    font-size: 15px;
+  }
+
+  #debug-numbers {
+    gap: 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before {
+    transition-duration: 0.01ms !important;
+  }
+}

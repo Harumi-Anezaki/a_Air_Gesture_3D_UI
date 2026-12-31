@@ -1,0 +1,139 @@
+/* 操作中の表示：操作方法の切り替え、操作ガイド */
+
+#hud {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease, visibility 0.35s;
+}
+
+#hud > * {
+  position: absolute;
+  pointer-events: auto;
+}
+
+body[data-screen="start"] :is(#hud, #cursor-layer) {
+  opacity: 0;
+  visibility: hidden;
+}
+
+#mode-switch {
+  top: var(--gap);
+  right: var(--gap);
+  display: flex;
+  padding: 3px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+#mode-switch button {
+  min-height: 34px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+#mode-switch button:hover {
+  color: var(--text);
+}
+
+#mode-switch button[aria-pressed="true"] {
+  background: var(--surface-raised);
+  color: var(--text);
+  box-shadow: inset 0 -2px 0 var(--hand);
+}
+
+#guide,
+#debug {
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+#guide {
+  top: var(--gap);
+  left: var(--gap);
+  width: 324px;
+  transition: opacity 0.2s ease, visibility 0.2s;
+}
+
+/* 拡大したパネルの見出しに重なるため、読んでいる間は隠す */
+body[data-expanded] #guide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+#guide summary {
+  padding: 10px 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#guide-list {
+  padding: 0 6px 6px;
+  list-style: none;
+}
+
+#guide-list li {
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  gap: 10px;
+  align-items: center;
+  padding: 6px 8px;
+  border-radius: 4px;
+  transition: background-color 0.15s;
+}
+
+#guide-list li.is-current {
+  background: rgb(255 157 92 / 0.16);
+}
+
+.guide-icon {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+}
+
+.guide-icon svg {
+  height: 34px;
+  max-width: 24px;
+  overflow: visible;
+}
+
+.guide-icon svg:only-child {
+  max-width: none;
+}
+
+.guide-icon path {
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 0.05;
+  stroke-linecap: round;
+}
+
+.guide-icon circle {
+  fill: var(--hand);
+}
+
+li.is-current .guide-icon path {
+  stroke: var(--hand);
+}
+
+#guide-list b,
+#guide-list span {
+  display: block;
+  line-height: 1.45;
+}
+
+#guide-list b {
+  font-weight: 600;
+}
+
+#guide-list span {
+  color: var(--text-muted);
+  font-size: 12.5px;
+}
