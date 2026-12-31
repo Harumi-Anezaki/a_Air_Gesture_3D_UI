@@ -4,6 +4,12 @@
 
 A web app for controlling a hologram-style 3D globe and its information panels with nothing but hand movements in front of a webcam. The camera video is processed entirely inside your browser and is never saved or sent anywhere.
 
+<!-- readme-demo:demo:start -->
+
+![Demo in mouse mode: spin the holographic globe, open an information panel and zoom](docs/images/demo.gif)
+
+<!-- readme-demo:demo:end -->
+
 ## Features
 
 - **Air gestures**: Move your hand, pinch, spread both hands apart, or hold an open palm. No other input is needed.
